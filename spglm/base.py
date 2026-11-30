@@ -300,17 +300,6 @@ class LikelihoodModelResults(Results):
         OR
         ``(scale) * (X.T X)^(-1)[column][:,column]`` if column is 1d
         """
-        if hasattr(self, "mle_settings") and self.mle_settings["optimizer"] in [
-            "l1",
-            "l1_cvxopt_cp",
-        ]:
-            ######################################################################
-            # TODO - remove GH#38
-            dot_fun = nan_dot  # noqa: F821 - `nan_dot` not defined - should remove
-            ######################################################################
-        else:
-            dot_fun = np.dot
-
         if (
             cov_p is None
             and self.normalized_cov_params is None
@@ -344,7 +333,7 @@ class LikelihoodModelResults(Results):
             if r_matrix.shape == ():
                 raise ValueError("r_matrix should be 1d or 2d")
             other = r_matrix if other is None else np.asarray(other)
-            tmp = dot_fun(r_matrix, dot_fun(cov_p, np.transpose(other)))
+            tmp = np.dot(r_matrix, np.dot(cov_p, np.transpose(other)))
             return tmp
         else:  # if r_matrix is None and column is None:
             return cov_p
