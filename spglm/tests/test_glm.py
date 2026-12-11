@@ -4265,3 +4265,13 @@ class TestBinomial:
         )
         assert pytest.approx(results.D2) == 0.200712816165
         assert pytest.approx(results.adj_D2) == 0.19816731557930456
+
+
+def test_glm_results_null_does_not_access_model():
+    """GLMResults.null should not depend on an unused self.model reference."""
+    y = numpy.array([[2.0], [4.0], [5.0], [9.0]])
+    X = numpy.array([[1.0], [2.0], [3.0], [4.0]])
+    results = GLM(y, X, family=Gaussian()).fit()
+    del results.model
+
+    numpy.testing.assert_allclose(results.null, numpy.full(len(y), y.mean()))
