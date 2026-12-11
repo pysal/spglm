@@ -346,7 +346,6 @@ class GLMResults(LikelihoodModelResults):
     @cache_readonly
     def null(self):
         y = np.reshape(self.y, (-1, 1))
-        model = self.model  # noqa: F841 - `model` never used
         X = np.ones((len(y), 1))
         null_mod = GLM(y, X, family=self.family, offset=self.offset, constant=False)
         return null_mod.fit().mu

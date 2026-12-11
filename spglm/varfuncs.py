@@ -114,14 +114,6 @@ class Power:
         """
         Derivative of the variance function v'(mu)
         """
-
-        ########################################################################
-        # `approx_fprime_cs` is imported by unused
-        from statsmodels.tools.numdiff import approx_fprime_cs  # noqa: F401, I001
-
-        # return approx_fprime_cs(mu, self)  # TODO fix breaks in `fabs
-        ########################################################################
-
         from statsmodels.tools.numdiff import approx_fprime
 
         # TODO: diag is workaround problem with numdiff for 1d
